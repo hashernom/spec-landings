@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/spec-landings/state.schema.json",
+  "title": "Spec Landings registry",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "updatedAt",
+    "businesses"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "autonomous",
+        "hybrid",
+        "assisted",
+        "express"
+      ]
+    },
+    "alcance": {
+      "type": "object",
+      "description": "Lo que el humano fijó al inicio de la corrida",
+      "properties": {
+        "zonas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "topeCandidatos": {
+          "type": "integer"
+        },
+        "topeNegocios": {
+          "type": "integer"
+        },
+        "stockAutorizado": {
+          "type": "boolean"
+        },
+        "fecha": {
+          "type": "string"
+        },
+        "fotosInstagram": {
+          "type": "boolean",
+          "description": "usar fotos de Instagram en los sitios (analizarlas siempre se puede)"
+        }
+      }
+    },
+    "stages": {
+      "type": "object"
+    },
+    "businesses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slug",
+          "etapa",
+          "estado"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "zona": {
+            "type": "string"
+          },
+          "etapa": {
+            "enum": [
+              "R0",
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5",
+              "R6",
+              "R7",
+              "R8",
+              "R9",
+              "R10",
+              "R11"
+            ]
+          },
+          "estado": {
+            "enum": [
+              "pendiente",
+              "en-curso",
+              "bloqueado",
+              "listo-para-gate",
+              "aprobado",
+              "documentado",
+              "pendiente-aprobacion",
+              "entregado",
+              "descartado"
+            ]
+          },
+          "dueno": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "id del subagente diseñador del negocio (fase B)"
+          },
+          "alma": {
+            "type": [
+              "string",
+              "object"
+            ]
+          },
+          "material": {
+            "type": "string"
+          },
+          "comp": {
+            "type": "object"
+          },
+          "build": {
+            "type": "object",
+            "properties": {
+              "agente": {
+                "type": "string",
+                "description": "id del constructor (≠ dueno)"
+              },
+              "estado": {
+                "type": "string"
+              }
+            }
+          },
+          "review": {
+            "type": "object",
+            "properties": {
+              "diseno": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "acabado": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "movimiento": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ronda": {
+                "type": "integer"
+              },
+              "fecha": {
+                "type": "string"
+              }
+            }
+          },
+          "aprobaciones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "tipo",
+                "fecha",
+                "por"
+              ],
+              "properties": {
+                "tipo": {
+                  "type": "string"
+                },
+                "fecha": {
+                  "type": "string"
+                },
+                "por": {
+                  "type": "string"
+                },
+                "criterio": {
+                  "type": "string"
+                },
+                "evidencia": {
+                  "type": "string"
+                },
+                "confianza": {
+                  "enum": [
+                    "alta",
+                    "media",
+                    "baja"
+                  ]
+                }
+              }
+            }
+          },
+          "bloqueos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "proximo": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lead": {
+            "enum": [
+              null,
+              "pagina-lista",
+              "enviado",
+              "respondio",
+              "reunion",
+              "vendido",
+              "descartado",
+              "no-contactar"
+            ]
+          },
+          "deploy": {
+            "type": "object",
+            "description": "Publicación del sitio (R11). La escribe deploy-pages.mjs, nunca a mano.",
+            "properties": {
+              "url": { "type": "string", "description": "URL pública, p. ej. https://<slug>.pages.dev" },
+              "proyecto": { "type": "string" },
+              "proveedor": { "enum": ["cloudflare-pages", "vercel", "netlify", "otro"] },
+              "branch": { "type": "string" },
+              "deployment": { "type": ["string", "null"], "description": "URL de la versión subida (hash)" },
+              "fecha": { "type": "string" },
+              "por": { "type": "string" },
+              "verificado": { "type": "boolean" }
+            }
+          },
+          "notas": {
+            "type": "string"
+          },
+          "vitalidad": {
+            "enum": [
+              "activo",
+              "dudoso",
+              "inactivo"
+            ]
+          }
+        }
+      }
+    },
+    "modelos": {
+      "type": "object",
+      "description": "mapeo opcional de niveles a modelos del harness",
+      "properties": {
+        "volumen": {
+          "type": "string"
+        },
+        "criterio": {
+          "type": "string"
+        },
+        "orquestador": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

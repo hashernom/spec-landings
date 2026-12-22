@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Spec Landings",
+    "description": "Reproducible pipeline for restaurant landing pages: area recon, fact sheet, real menu, visual direction with Impeccable, comp, build, review, WhatsApp delivery and Cloudflare Pages publishing (*.pages.dev). Adds the \"Spec Landings\" preset, the \"spec-landings\" skill and a live pipeline visualizer in the sidebar.",
+    "detail": "docs/DETAIL.md"
+  }
+}

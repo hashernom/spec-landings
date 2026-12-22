@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="Spec Landings: de un restaurante sin web a una landing lista para mostrar">
+  <rect width="1280" height="400" fill="#6B1A26"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#FBF1DC">
+    <text x="72" y="150" font-size="84" font-weight="700" letter-spacing="-2">Spec Landings</text>
+    <text x="74" y="206" font-size="28">De un restaurante sin web a una landing</text>
+    <text x="74" y="242" font-size="28">hecha para él, lista para mostrarle.</text>
+  </g>
+  <g font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600">
+    <path d="M86 322 H640" stroke="#F26A1B" stroke-width="3"/>
+    <g fill="#F26A1B"><circle cx="86" cy="322" r="8"/><circle cx="270" cy="322" r="8"/><circle cx="418" cy="322" r="8"/><circle cx="590" cy="322" r="8"/></g>
+    <g fill="#FBF1DC"><text x="74" y="358">Investigar</text><text x="258" y="358">Diseñar</text><text x="406" y="358">Construir</text><text x="578" y="358">Revisar</text></g>
+  </g>
+  <!-- un celular con una landing: toldo, plato, carta y pedido -->
+  <g transform="translate(880 40)">
+    <rect width="236" height="420" rx="30" fill="#2B0F0C"/>
+    <rect x="10" y="10" width="216" height="400" rx="22" fill="#FBF1DC"/>
+    <path d="M10 32 a22 22 0 0 1 22 -22 h172 a22 22 0 0 1 22 22 v44 h-216 z" fill="#F26A1B"/>
+    <g fill="#F26A1B"><circle cx="37" cy="76" r="27"/><circle cx="91" cy="76" r="27"/><circle cx="145" cy="76" r="27"/><circle cx="199" cy="76" r="27"/></g>
+    <circle cx="118" cy="176" r="56" fill="#fff" stroke="#E3CFA6" stroke-width="4"/>
+    <circle cx="118" cy="176" r="38" fill="#F7A800"/>
+    <path d="M94 178 q12 -20 24 0 t24 0" fill="none" stroke="#6B1A26" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#2B0F0C"><rect x="34" y="256" width="104" height="9" rx="4.5"/><rect x="34" y="282" width="84" height="9" rx="4.5"/></g>
+    <g fill="#F26A1B"><rect x="164" y="256" width="38" height="9" rx="4.5"/><rect x="164" y="282" width="38" height="9" rx="4.5"/></g>
+    <rect x="28" y="308" width="180" height="42" rx="21" fill="#2E7D5B"/>
+    <text x="118" y="335" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#fff">Pedir por WhatsApp</text>
+  </g>
+</svg>

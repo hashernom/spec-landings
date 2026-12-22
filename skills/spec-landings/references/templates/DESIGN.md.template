@@ -1,0 +1,65 @@
+---
+name: <Proyecto>
+description: <tagline>
+colors:
+  <rol>: "#HEX"
+typography:
+  display:
+    fontFamily: "<familia>, <fallback>"
+    fontSize: "<clamp>"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "0em"
+rounded:
+  <escala>: "<valor>"
+spacing:
+  <escala>: "<valor>"
+components:
+  button-primary:
+    backgroundColor: "{colors.<rol>}"
+    textColor: "{colors.<rol>}"
+    rounded: "{rounded.<escala>}"
+    padding: "<valor>"
+---
+
+# Design System: <Proyecto>
+
+## Overview
+**Creative North Star: "<metáfora nombrada>"**
+<2-3 párrafos: personalidad, densidad, filosofía; rechazos confirmados.>
+**Key Characteristics:** <bullets>
+
+## Colors
+<carácter de la paleta en una frase.>
+### Primary
+- **<Nombre>** (#HEX): <dónde y por qué>.
+### Secondary / Tertiary / Neutral
+- …
+### Named Rules
+**The <Regla> Rule.** <prohibición o doctrina corta.>
+
+## Typography
+**Display Font:** … · **Body Font:** … · **Label/Mono Font:** …
+**Character:** <…>
+### Hierarchy
+- **Display** (peso, tamaño/clamp, line-height): <…>
+- **Body** … · **Label** …
+
+## Layout
+<grid, contenedor, densidad, breakpoints, ritmo de espaciado.>
+
+## Elevation & Depth
+<sombras o capas tonales; declarar una vez.>
+
+## Shapes
+<radios, bordes, clipping, geometría recurrente.>
+
+## Components
+### Buttons / Chips / Cards / Inputs / Navigation / <firma>
+<shape, color, estados, padding.>
+
+## Do's and Don'ts
+### Do:
+- **Do** <prescripción con valores>.
+### Don't:
+- **Don't** <prohibición confirmada>.

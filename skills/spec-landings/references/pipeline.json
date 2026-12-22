@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 4,
+  "name": "pipeline-landings-restaurantes",
+  "description": "Runbook reproducible para landings spec de restaurantes con Impeccable, producido en volumen por un swarm de subagentes en cualquier harness",
+  "defaultMode": "autonomous",
+  "qualityBar": {
+    "references": "docs/pipeline/state/referencias.json",
+    "reference": "$SPEC_LANDINGS_REFERENCE",
+    "rule": "si se ve como un wireframe coloreado no pasa, aunque el checker esté en verde"
+  },
+  "layers": {
+    "orquestador": {
+      "tier": "orquestador",
+      "writes": [
+        "registry.json",
+        "mundos.json",
+        "calibracion.md",
+        "candidatos.csv",
+        "FREEZE.json",
+        "galería"
+      ]
+    },
+    "A": {
+      "name": "investigación",
+      "tier": "volumen",
+      "parallel": "4-8",
+      "roles": [
+        "W-MAPS",
+        "W-ENRICH",
+        "W-FUENTES",
+        "W-INSTAGRAM",
+        "W-RESENAS",
+        "W-FICHA",
+        "W-CARTA",
+        "W-MATERIAL",
+        "W-ESTILO"
+      ]
+    },
+    "B": {
+      "name": "paquete de diseño",
+      "tier": "criterio",
+      "parallel": "1 diseñador por negocio",
+      "tramos": [
+        "T1",
+        "T2",
+        "T3",
+        "enmienda"
+      ],
+      "ends": "FREEZE.json"
+    },
+    "C": {
+      "name": "construcción",
+      "tier": "criterio",
+      "parallel": "1 constructor por negocio (≠ diseñador)"
+    },
+    "D": {
+      "name": "revisión",
+      "tier": "criterio",
+      "roles": [
+        "SELECTOR",
+        "REV-ALMA",
+        "REV-FINISH",
+        "DOCUMENTER"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "id": "R0",
+      "name": "Recon por zona",
+      "artifact": "recon/raw/shards/* → recon/candidatos.csv",
+      "gate": "A1",
+      "layer": "A",
+      "prompt": "recon"
+    },
+    {
+      "id": "R1",
+      "name": "Vitalidad + shortlist",
+      "artifact": "recon/raw/enrich/* → recon/decision-shortlist.md",
+      "gate": "A2",
+      "layer": "A+revisor",
+      "prompt": "recon, selector",
+      "decide": "selector"
+    },
+    {
+      "id": "R2",
+      "name": "Fuentes, Instagram, reseñas, ficha",
+      "artifact": "fuentes/, fuentes/instagram/, resenas.md, ficha.md",
+      "gate": "A3",
+      "layer": "A",
+      "prompt": "fuentes, instagram, resenas, ficha"
+    },
+    {
+      "id": "R3",
+      "name": "Carta como datos",
+      "artifact": "menu.json (+ menu.md generado)",
+      "gate": "A4",
+      "layer": "A",
+      "prompt": "carta"
+    },
+    {
+      "id": "R7a",
+      "name": "Acopio de material",
+      "artifact": "_material/ + MANIFEST.md",
+      "gate": "MATERIAL",
+      "layer": "A",
+      "prompt": "material"
+    },
+    {
+      "id": "R2.5",
+      "name": "Alma y estilo",
+      "artifact": "alma.json + alma.md",
+      "gate": "A3.5",
+      "layer": "A",
+      "prompt": "estilo"
+    },
+    {
+      "id": "R4",
+      "name": "Product truth",
+      "artifact": "PRODUCT.md",
+      "gate": "A5",
+      "layer": "B",
+      "tramo": "T1"
+    },
+    {
+      "id": "R5",
+      "name": "Dirección",
+      "artifact": "direcciones.md → decision-direccion.md → contrato-final.md",
+      "gate": "A6",
+      "layer": "B+revisor",
+      "tramo": "T1/T2",
+      "decide": "selector (parecidos de la ola como señal)"
+    },
+    {
+      "id": "R6",
+      "name": "Estructura",
+      "artifact": "wireframes/ → decision-estructura.md",
+      "gate": "C",
+      "layer": "B+revisor",
+      "tramo": "T2",
+      "decide": "selector"
+    },
+    {
+      "id": "R7b+R8",
+      "name": "Paquete de diseño + congelamiento",
+      "artifact": ".impeccable/design-package/ → decision-paquete.md → FREEZE.json",
+      "gate": "D+FREEZE",
+      "layer": "B+revisores",
+      "tramo": "T3",
+      "decide": "selector paquete + revisor de alma"
+    },
+    {
+      "id": "R9",
+      "name": "Construcción",
+      "artifact": "site/ (motor común + menu-data.js)",
+      "gate": "B",
+      "layer": "C",
+      "prompt": "constructor"
+    },
+    {
+      "id": "R10",
+      "name": "Revisión",
+      "artifact": ".impeccable/review/revision-diseno.md + revision-acabado.md + revision-movimiento.md",
+      "gate": "E",
+      "layer": "D",
+      "maxRounds": 2
+    },
+    {
+      "id": "R11",
+      "name": "Documentación y entrega",
+      "artifact": "DESIGN.md, design.json, galería, entrega/ (og, portada, video, mensaje)",
+      "gate": "F",
+      "layer": "D+orq",
+      "decide": "humano: deploy por lote, envío uno a uno"
+    }
+  ],
+  "gates": {
+    "A1": "CSV válido, deduplicado, tipo_web y fuente/fecha",
+    "A2": "vitalidad (inactivo fuera), score >= 7, contactable, descartes con razón, dentro del tope, decisión registrada",
+    "A3": "fuentes/INDEX.md, instagram/INDEX.md, resenas.md, ficha completa, IG cruzado con Maps",
+    "A3.5": "alma.json completo, paleta medida, >=3 reconocibles y >=3 traiciones con fuente",
+    "A4": "menu.json válido, menu.md generado, 100% categorías/platos, precios fieles",
+    "A5": "PRODUCT.md schema Impeccable, evidencia, sin claims",
+    "A6": "contrato 6 bloques + seed, surface brief, reconocibles, parecidos de la ola revisados (orientativo), decisión registrada",
+    "C": "3 wireframes + index, checker ok, carta completa, fingerprint < 0.75, decisión registrada",
+    "MATERIAL": "MANIFEST con procedencia y huecos; inventario (R7a) y curaduría (R7b)",
+    "B": "freeze check ok, verify-site ok (cobertura >=98%, precios = menu.json), fidelidad medida, movimiento capturado, motor común, sin defectos del spec abiertos",
+    "E": "aprobado del revisor de alma y ship del finish reviewer y del motion reviewer (o no-aplica) en la misma ronda; máx. 2 rondas",
+    "F": "DESIGN.md + design.json, galería, kit de entrega (OG del paquete, video, metadatos), mensaje con gancho, deploy aprobado, registro",
+    "D+FREEZE": "paquete completo (freeze status), RUBRIC D, revisión integral aprobada, FREEZE.json activo"
+  },
+  "humanCheckpoints": {
+    "autonomous": [
+      "alcance al inicio (zonas, tope, stock)",
+      "deploy por lote",
+      "envío al dueño uno a uno",
+      "escalados (MODES.md)"
+    ],
+    "hybrid": [
+      "alcance",
+      "dirección",
+      "deploy por lote",
+      "envío uno a uno"
+    ],
+    "assisted": [
+      "alcance",
+      "shortlist",
+      "dirección",
+      "estructura",
+      "comp",
+      "ship",
+      "deploy",
+      "envío"
+    ]
+  },
+  "tools": {
+    "impeccable": "impeccable (PATH) | $SPEC_LANDINGS_IMPECCABLE | $IMPECCABLE_CMD",
+    "state": "scripts/state.mjs",
+    "portfolio": "scripts/portfolio.mjs",
+    "palette": "scripts/palette.mjs",
+    "recon": "scripts/recon/",
+    "checkWireframes": "scripts/check-wireframes.mjs",
+    "fingerprint": "scripts/structure-fingerprint.mjs",
+    "verifySite": "scripts/verify-site.mjs",
+    "captureReview": "scripts/capture-review.mjs",
+    "fidelidad": "scripts/fidelidad.mjs",
+    "movimiento": "scripts/movimiento.mjs",
+    "gallery": "scripts/gallery.mjs",
+    "eval": "scripts/eval.mjs",
+    "node": "$SPEC_LANDINGS_NODE | node del proceso",
+    "chromium": "$SPEC_LANDINGS_CHROME | $CHROME_PATH | ms-playwright",
+    "menu": "scripts/menu.mjs",
+    "freeze": "scripts/freeze.mjs",
+    "sessionLock": "scripts/session-lock.mjs",
+    "deliveryKit": "scripts/delivery-kit.mjs",
+    "motor": "assets/motor/motor.js",
+    "ffmpeg": "$SPEC_LANDINGS_FFMPEG | ffmpeg (opcional)"
+  },
+  "state": {
+    "registry": "docs/pipeline/state/registry.json",
+    "mundos": "docs/pipeline/state/mundos.json",
+    "calibracion": "docs/pipeline/state/calibracion.md"
+  },
+  "modelTiers": {
+    "volumen": "workers de la fase A",
+    "criterio": "diseñador, constructor, selector, revisores, documenter",
+    "orquestador": "sesión",
+    "default": "todos heredan el modelo del orquestador",
+    "override": "SPEC_LANDINGS_MODELS=\"volumen=…,criterio=…\" o registry.modelos"
+  },
+  "navigation": {
+    "default": "sin sesión (headless propio o incógnito), en paralelo",
+    "fallback": "sesión de Instagram del usuario, solo lectura, turno exclusivo con session-lock.mjs, solo si la vía pública no alcanza (SWARM.md §5)"
+  }
+}

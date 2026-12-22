@@ -1,0 +1,10 @@
+node_modules/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# visualizador del pipeline para DSH: exclusivo del harness local, no viaja en el repo
+index.js
+client.js
+test/

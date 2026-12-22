@@ -1,0 +1,23 @@
+{
+  "name": "spec-landings",
+  "displayName": "Spec Landings",
+  "version": "0.6.0",
+  "description": "Produce landings originales para restaurantes sin web: investiga el negocio, diseña con Impeccable, construye, revisa y prepara la entrega por WhatsApp.",
+  "author": {
+    "name": "hashernom",
+    "url": "https://github.com/hashernom"
+  },
+  "homepage": "https://github.com/hashernom/spec-landings#readme",
+  "repository": "https://github.com/hashernom/spec-landings",
+  "license": "MIT",
+  "keywords": [
+    "landing-page",
+    "restaurants",
+    "subagents",
+    "swarm",
+    "impeccable",
+    "whatsapp",
+    "design",
+    "spanish"
+  ]
+}

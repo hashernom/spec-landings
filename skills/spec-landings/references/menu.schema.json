@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/spec-landings/menu.schema.json",
+  "title": "Carta de un negocio (fuente única)",
+  "description": "menu.json es la ÚNICA fuente de la carta. menu.md se genera desde aquí (menu.mjs md) y el sitio la consume como assets/js/menu-data.js (menu.mjs js). Nunca se copian precios a mano en el HTML.",
+  "type": "object",
+  "required": ["schemaVersion", "slug", "negocio", "moneda", "categorias", "completitud"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "negocio": { "type": "string" },
+    "moneda": { "enum": ["COP"] },
+    "telefonoWhatsApp": { "type": "string", "pattern": "^[0-9]{10,15}$", "description": "con indicativo, solo dígitos (57…)" },
+    "vigencia": { "type": "string", "description": "fecha o mes de la carta fuente, p. ej. 2025-06" },
+    "fuentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["archivo", "tipo"],
+        "properties": {
+          "archivo": { "type": "string" },
+          "url": { "type": "string" },
+          "tipo": { "enum": ["pdf", "catalogo", "historia-destacada", "publicacion", "foto-carta", "web", "otro"] },
+          "fecha": { "type": "string" },
+          "canonica": { "type": "boolean" }
+        }
+      }
+    },
+    "operativos": {
+      "type": "object",
+      "properties": {
+        "direccion": { "type": "string" },
+        "horarios": { "type": "string" },
+        "domicilio": { "type": "string" },
+        "reservas": { "type": "string" },
+        "pagos": { "type": "string" },
+        "porConfirmar": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "categorias": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "nombre", "items"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "nombre": { "type": "string" },
+          "nota": { "type": "string" },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "nombre", "precio"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "nombre": { "type": "string", "description": "tal cual la fuente, erratas incluidas" },
+                "descripcion": { "type": "string" },
+                "precio": { "type": ["integer", "null"], "description": "COP entero; null = sin precio en la fuente (exige nota o porConfirmar)" },
+                "precios": {
+                  "type": "array",
+                  "description": "variantes (tamaño, porción, por gramo). Si existe, precio = la variante base",
+                  "items": {
+                    "type": "object",
+                    "required": ["etiqueta", "precio"],
+                    "properties": {
+                      "etiqueta": { "type": "string" },
+                      "precio": { "type": "integer" },
+                      "unidad": { "type": "string", "description": "p. ej. 'por gramo'" }
+                    }
+                  }
+                },
+                "porConfirmar": { "type": "boolean" },
+                "nota": { "type": "string" },
+                "foto": { "type": "string" },
+                "firma": { "type": "boolean", "description": "plato a destacar (de reseñas, carta o alma)" },
+                "fuente": { "type": "string", "description": "archivo + página/sección" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "completitud": {
+      "type": "object",
+      "required": ["categorias", "items"],
+      "properties": {
+        "categorias": { "type": "integer" },
+        "items": { "type": "integer" },
+        "paginasLeidas": { "type": "string" },
+        "dudas": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

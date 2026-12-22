@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "descripcion": "Todo lo que Spec Landings usa de Impeccable. impeccable-compat.mjs comprueba cada punto contra la instalación. Si una versión nueva rompe algo, se ajusta el plugin y se actualiza este archivo (probadoCon).",
+  "probadoCon": "4.13.20",
+  "motorProbadoCon": "0.1.55",
+  "archivos": [
+    { "ruta": "SKILL.md", "usadoEn": "toda la fase B" },
+    { "ruta": "reference/new-work.md", "usadoEn": "R5 dirección, R6 estructura, paquete de diseño" },
+    { "ruta": "reference/new-work-world.md", "usadoEn": "R5: crear un mundo visual nuevo (antes dentro de new-work.md)" },
+    { "ruta": "reference/mode-persuade.md", "usadoEn": "R5 dirección" },
+    { "ruta": "reference/craft-floor.md", "usadoEn": "paquete, construcción, finish reviewer" },
+    { "ruta": "reference/polish.md", "usadoEn": "paquete y construcción" },
+    { "ruta": "reference/animate.md", "usadoEn": "paquete y construcción" },
+    { "ruta": "reference/init.md", "usadoEn": "R4 PRODUCT.md" },
+    { "ruta": "reference/document.md", "usadoEn": "R11 DESIGN.md + design.json" },
+    { "ruta": "reference/visualize.md", "usadoEn": "REVIEW.md (si algún día se genera imagen)", "opcional": true },
+    { "ruta": "reference/degraded/finish-reviewer.md", "usadoEn": "R10 finish reviewer sin subagentes" },
+    { "ruta": "reference/degraded/documenter.md", "usadoEn": "R11 documenter sin subagentes" },
+    { "ruta": "reference/degraded/motion-reviewer.md", "usadoEn": "R10 motion reviewer sin subagentes" },
+    { "ruta": "agents/impeccable_finish_reviewer.toml", "usadoEn": "R10 finish reviewer" },
+    { "ruta": "agents/impeccable_motion_reviewer.toml", "usadoEn": "R10 motion reviewer" },
+    { "ruta": "agents/impeccable_documenter.toml", "usadoEn": "R11 documenter" }
+  ],
+  "secciones": [
+    {
+      "ruta": "reference/new-work.md",
+      "usadoEn": "los prompts citan §3 y §6–7",
+      "encabezados": [
+        "## 3. Choose the right amount of invention",
+        "### Create a whole surface inside an established world",
+        "### Create or replace the visual world",
+        "### The build path of a decision round",
+        "## 6. Build with full commitment",
+        "### Both paths",
+        "## 7. Inspect and finish"
+      ]
+    }
+  ],
+  "textos": [
+    {
+      "ruta": "agents/impeccable_finish_reviewer.toml",
+      "usadoEn": "vocabulario de R10 y estados de state.mjs review",
+      "contiene": ["disposition", "ship", "rebuild", "recapture", "material_fixes", "keep", "fidelity", "ceiling", "persistence", "critique-reference"]
+    },
+    {
+      "ruta": "agents/impeccable_motion_reviewer.toml",
+      "usadoEn": "vocabulario de R10, movimiento.mjs y state.mjs review --movimiento",
+      "contiene": ["disposition: ship|fix|recapture", "continuity", "craft", "reduced_motion", "material_fixes", "keep", "report.json", "filmstrip.png", "reducedMotion"]
+    },
+    { "ruta": "reference/init.md", "usadoEn": "gate A5 (PRODUCT.md schema 1)", "contiene": ["impeccable:product-schema 1"] },
+    { "ruta": "reference/document.md", "usadoEn": "gate F (design.json schemaVersion 2)", "contiene": ["\"schemaVersion\": 2"] },
+    { "ruta": "reference/new-work.md", "usadoEn": "contrato con seed y surface brief", "contiene": ["concept-seed", "surface-brief", "seed:"] }
+  ],
+  "comandos": [
+    { "args": ["context"], "usadoEn": "R5, R6", "esperar": "NO_PRODUCT_MD|PRODUCT", "nota": "sin PRODUCT.md debe pedirlo, no fallar" },
+    { "args": ["concept-seed", "--scope", "direction", "--mode", "persuade"], "usadoEn": "R5 sorteo de direcciones", "esperar": "NO_PRODUCT_MD|PRODUCT" },
+    { "args": ["concept-seed", "--check-seed", "none"], "usadoEn": "finish reviewer corrobora el seed", "esperar": "SEED" },
+    { "args": ["surface-brief"], "usadoEn": "R5 surface brief", "esperar": "surface-brief <path\\|list\\|read\\|write> \\[target\\] \\[body-file\\]" },
+    { "args": ["surface-brief", "list"], "usadoEn": "R5 surface brief", "esperar": "^\\s*\\[" },
+    { "args": ["detect", "--json", "{HTML}"], "usadoEn": "R9 detector", "esperar": "^\\s*\\[", "json": true },
+    { "args": ["comp-diff", "--help"], "usadoEn": "R9/R10 fidelidad.mjs", "esperar": "--comp <png> --build <png>.*--out-dir.*--label.*--json" },
+    { "args": ["motion-capture", "--help"], "usadoEn": "R10 movimiento.mjs", "esperar": "--steps <json-file> --out-dir.*--setup.*--region.*--reduced-motion" },
+    { "args": ["first-viewport", "--help"], "usadoEn": "paquete de diseño: primer viewport", "esperar": "--thesis <selector> --action <selector>.*--figures-supplied" },
+    { "args": ["measure", "--help"], "usadoEn": "paquete de diseño: alineación", "esperar": "measure <instrument> <page or url>" }
+  ]
+}

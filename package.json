@@ -1,0 +1,38 @@
+{
+  "name": "@local/dsh-spec-landings",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "Pipeline reproducible de landings \"spec\" para restaurantes, en swarm autónomo y multi-harness: investigación (Maps, Instagram, reseñas, carta como datos, alma), paquete de diseño completo y congelado con Impeccable, construcción con motor común por un agente aparte, revisión y kit de entrega por WhatsApp. Incluye un visualizador en vivo del pipeline en la barra lateral.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "skills",
+    "test",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

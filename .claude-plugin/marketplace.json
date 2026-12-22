@@ -1,0 +1,14 @@
+{
+  "name": "spec-landings",
+  "owner": {
+    "name": "hashernom"
+  },
+  "description": "Marketplace del plugin Spec Landings.",
+  "plugins": [
+    {
+      "name": "spec-landings",
+      "source": "./",
+      "description": "Produce landings originales para restaurantes sin web: investiga el negocio, diseña con Impeccable, construye, revisa y prepara la entrega por WhatsApp."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Spec Landings",
+    "description": "Pipeline reproducible de landings \"spec\" para restaurantes: recon por zonas, ficha, carta real, dirección visual con Impeccable, comp, construcción, revisión, entrega por WhatsApp y publicación en Cloudflare Pages (*.pages.dev). Añade el preset \"Spec Landings\", la skill \"spec-landings\" y un visualizador en vivo del pipeline en la barra lateral.",
+    "detail": "docs/DETAIL.md"
+  }
+}

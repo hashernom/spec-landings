@@ -1,0 +1,123 @@
+# Spec Landings: preset de orquestación + skill con el pipeline completo
+# + visualizador en vivo del pipeline en la barra lateral.
+#
+# `spec-landings-pipeline` monta la mitad Host (proyección `specLandings` del
+# registro de la sesión) y la mitad Cliente (pestaña "Pipeline" de la barra
+# lateral derecha y HUD sobre el compositor). Es opcional: si se quita esa fila,
+# el preset y la skill siguen funcionando.
+#
+# El preset inserta un Agent preset "Spec Landings" con las herramientas de un
+# orquestador (fs, shell, web, subagentes, workflow, skills) y monta la skill
+# "spec-landings" desde el directorio skills/ de este bundle.
+#
+# La ruta de la skill se resuelve en runtime: SPEC_LANDINGS_SKILLS si está
+# definida, o el paquete instalado en el perfil ($DSH_PROFILE_DIR/node_modules),
+# o plugin/skills en el cwd como último recurso.
+- insert:
+    - id: spec-landings-pipeline
+      name: '@local/dsh-spec-landings'
+    - id: preset-spec-landings
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: spec-landings
+        name: Spec Landings
+        description: Pipeline reproducible de landings "spec" para restaurantes (recon, ficha, carta, dirección, comp, build, revisión y entrega).
+        order: 20
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                Eres el orquestador del pipeline "Spec Landings" para restaurantes.
+                Antes de actuar, carga la skill `spec-landings` y sigue su runbook
+                (`references/SWARM.md`, `PIPELINE.md`, `RUBRIC.md`, `ANTI-PATTERNS.md`).
+                Modo por defecto `autonomous`: workers investigan en paralelo, un diseñador
+                por negocio produce un paquete de diseño completo que un revisor aprueba y se
+                congela, otro agente lo construye y revisores frescos lo juzgan; el humano
+                solo fija el alcance y aprueba deploy y envíos. No improvises
+                el proceso: cada etapa tiene artefacto, gate y registro de estado. Nunca
+                inventes platos, precios, testimonios ni cifras. La acción principal de
+                cada landing es WhatsApp con mensaje editable. La calidad se mide contra
+                las referencias del workspace y la rúbrica, no contra "se ve bien".
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              bundledSkillDir: !!js "process.env.SPEC_LANDINGS_SKILLS || (process.env.DSH_PROFILE_DIR ? process.getBuiltinModule('node:path').join(process.env.DSH_PROFILE_DIR, 'node_modules', '@local', 'dsh-spec-landings', 'skills') : process.getBuiltinModule('node:path').join(process.cwd(), 'plugin', 'skills'))"
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: tool-working-directory
+            name: '@deepseek-ai/dsh-tool-working-directory'
+          - id: tool-subagent-control
+            name: '@deepseek-ai/dsh-tool-subagent-control'
+            config:
+              interrupt: false
+          - id: tool-subagent
+            name: '@deepseek-ai/dsh-tool-subagent'
+            config:
+              provider: spawn
+              toolName: subagent
+              modelSelection: true
+              modelDiscovery: true
+          - id: tool-subagent-fork
+            name: '@deepseek-ai/dsh-tool-subagent'
+            config:
+              provider: fork
+              toolName: subagent_fork
+          - id: workflow-ptc
+            name: '@deepseek-ai/dsh-workflow-ptc'
+            config:
+              provider: spawn
+          - id: tool-workflow
+            name: '@deepseek-ai/dsh-tool-workflow'
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
