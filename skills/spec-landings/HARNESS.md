@@ -108,14 +108,31 @@ Cargá la skill `spec-landings` y seguí su runbook. Si falta contexto, pregunt�
 
 ### opencode
 
-La skill queda en `~/.config/opencode/skills/spec-landings` (junction a este repo) y en
-`~/.agents/skills/spec-landings`. Se invoca igual: *"usá la skill `spec-landings`…"*.
-opencode lee `~/.config/opencode/AGENTS.md`; podés agregar una línea:
+Tres formas de que opencode vea la skill; elegí una:
+
+| Forma | Cuándo |
+|---|---|
+| `"skills": ["~/spec-landings/skills"]` en `~/.config/opencode/opencode.jsonc` | recomendada: apunta al repo clonado y se actualiza con `git pull` |
+| `install-harness.ps1` (arriba) | Windows, si además usás otros harnesses: enlaza la skill en todos |
+| copiar `skills/spec-landings/` a `.opencode/skills/` del proyecto | para tenerla solo en ese proyecto |
+
+opencode también lee `~/.agents/skills` y `~/.claude/skills`: si la skill ya está enlazada ahí, no
+hace falta nada más. Una ruta relativa en `skills` se resuelve desde la carpeta donde abrís
+opencode, así que usá `~/` o una ruta absoluta. Reinicialo después de cambiar la configuración.
+
+**Uso.** *"Usá la skill `spec-landings` y corré el pipeline para <zona>"*. Si preferís un comando,
+creá `~/.config/opencode/commands/spec-landings.md` y llamalo con `/spec-landings <zona>`:
 
 ```markdown
-- **spec-landings** (`~/.agents/skills/spec-landings/SKILL.md`) — pipeline de landings de
-  restaurantes. Trigger: "landing de restaurante", "corré el plugin Spec Landings".
+---
+description: Corre el pipeline Spec Landings
+---
+Cargá la skill `spec-landings` y seguí su runbook para: $ARGUMENTS
+Si falta la zona o el tope de negocios, preguntalos.
 ```
+
+**Modelos.** Todos los subagentes heredan el modelo de la sesión, salvo que definas
+`SPEC_LANDINGS_MODELS` (ver «Modelos por nivel») y tu configuración permita elegirlo.
 
 ### Otro agente (sin harness con skills)
 

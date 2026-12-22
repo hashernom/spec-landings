@@ -2,8 +2,8 @@
 
 # Spec Landings
 
-Plugin para Claude Code que busca restaurantes sin web, estudia cada negocio y le construye una
-landing propia, con su carta completa y pedido por WhatsApp. Está hecho para desarrolladores
+Plugin para Claude Code y opencode que busca restaurantes sin web, estudia cada negocio y le
+construye una landing propia, con su carta completa y pedido por WhatsApp. Está hecho para desarrolladores
 independientes que quieren llegarle al dueño con la página ya terminada.
 
 Un grupo de subagentes hace el trabajo y se revisa entre sí. Tú decides dos cosas: el alcance al
@@ -11,12 +11,37 @@ empezar, y qué se publica y se envía al final.
 
 ## Instalación
 
-En Claude Code:
+### Claude Code
 
 ```text
 /plugin marketplace add hashernom/spec-landings
 /plugin install spec-landings@spec-landings
 ```
+
+### opencode
+
+1. Clona el repo en tu carpeta de usuario:
+
+   ```bash
+   cd ~
+   git clone https://github.com/hashernom/spec-landings.git
+   ```
+
+2. Agrega su carpeta `skills` a `~/.config/opencode/opencode.jsonc`. Si el archivo ya existe, suma
+   solo la línea `skills`:
+
+   ```jsonc
+   {
+     "$schema": "https://opencode.ai/config.json",
+     "skills": ["~/spec-landings/skills"]
+   }
+   ```
+
+3. Reinicia opencode. Para actualizar, corre `git pull` dentro de `~/spec-landings`.
+
+Probado con opencode 2.6. Hay más opciones en [HARNESS.md](skills/spec-landings/HARNESS.md#opencode).
+
+### Requisitos para los dos
 
 Necesitas además [Impeccable](https://impeccable.style), que es el motor de diseño, y Playwright
 con Chromium para verificar y capturar los sitios:
@@ -36,7 +61,7 @@ los sitios quedan listos para publicar.
 
 ## Uso
 
-Pídelo en tus palabras:
+Pídelo en tus palabras, igual en Claude Code que en opencode:
 
 > Corre el pipeline Spec Landings en el centro de mi ciudad: 5 candidatos, construye 1.
 
